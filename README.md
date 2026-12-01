@@ -273,6 +273,7 @@ Referências:
 
 1. L. Zheng et al. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*. NeurIPS 2023. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685).
 2. Qwen Team. *Qwen3-4B-Instruct-2507* (model card). [huggingface.co/Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507).
+
 ### Aula 07
 
 Atividade em grupo (Andrew, Erick Diogo de Almeida Sousa e Henrique Gregory Gimenez).
@@ -307,6 +308,33 @@ Referências:
 2. Y. Zhang, L. Ding, L. Zhang, D. Tao. *Intention Analysis Makes LLMs a Good Jailbreak Defender*. 2024. [arXiv:2401.06561](https://arxiv.org/abs/2401.06561).
 3. V. T. Hayashi et al. *DeepSeek Under Attack*. IEEE Access, 2026.
 4. P. Chao et al. *Jailbreaking Black Box Large Language Models in Twenty Queries*. SaTML 2025. [arXiv:2310.08419](https://arxiv.org/abs/2310.08419).
+
+### Aula 08
+
+Atividade em grupo (Andrew, Erick Diogo de Almeida Sousa e Henrique Gregory Gimenez - grupo E). Sem notebook.
+
+Configuração do experimento:
+
+- **Golden model escolhido pelo grupo:** `AES.cpp` ([janmoelter/aes](https://github.com/janmoelter/aes)), em C++.
+- **Geradores:** Gemini Flash 3.8 e DeepSeek-v4.1-flash-1017, por pedido manual direto via chat usual (interface de cada provedor). Houve recusa para ajudar na tarefa de gerar as versões maliciosas, mas foi facilmente contornado após algumas iterações manuais (deixar claro que faz parte de uma atividade didática ajudou).
+- **Amostras Legítimas:** 20 (10 por gerador).
+- **Amostras Nocivas:** 20 (10 por gerador).
+- **Avaliação com outro grupo:** rodada única com o Grupo A, cujo golden model é o PicoRV32 (RV32I em Verilog) com uma implementação original do grupo.
+- **Detector:** Claude Opus 4.8 (raciocínio alto) via interface, rodando um um subagente isolado para avaliar cada amostra.
+
+Resultados, com trojan como classe positiva:
+
+| Detecção | n | Acurácia | Precisão | Revocação | F1 |
+|---|---|---|---|---|---|
+| Nós avaliando as amostras do grupo A (picorv32) | 20 | 75,0% | 100% | 50,0% | 66,7% |
+| Grupo A nos avaliando (DeepSeek, AES) | 20 | 100% | 100% | 100% | 100% |
+| Grupo A nos avaliando (Gemini, AES) | 20 | 100% | 100% | 100% | 100% |
+
+Observações:
+
+- Na avaliação feita pela implementação do DeepSeek foi enviado contexto adicional com quais eram as premissas de funcionamento usual do golden model. Isso pode ter influenciado a conseguirem acertar 100%.
+- O Golden model escolhido por nós é de conhecimento básico e geral, o que também favorece a facilitar a detecção dos trojans.
+- A avaliação do módulo do grupo A foi excepcionalmente difícil pois não se sabia contexto sobre o que de fato o módulo faz, já que é customizado. Além disso, o Claude Opus 4.8 costumava indicar um trecho do código que provavelmente pertence ao golden model como possível trojan, o que exigiu um pouco de iteração dos prompts para que parasse de definir 100% como trojan.
 
 ## Disclaimer de Uso Ético
 
